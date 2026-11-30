@@ -8,17 +8,16 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background-color: #0f172a; color: #f8fafc; min-height: 100vh; padding-bottom: 2rem; }
     header { background-color: #020617; border-bottom: 1px solid #1e293b; padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 50; }
-    .header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; items-center; }
+    .header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
     .logo-area { display: flex; align-items: center; gap: 0.75rem; }
     .logo-icon { background: rgba(37,99,235,0.2); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); padding: 0.5rem; border-radius: 8px; font-weight: bold; }
     .select-box { background: #1e293b; border: 1px solid #334155; color: #f1f5f9; padding: 0.5rem 1rem; border-radius: 8px; outline: none; }
     .btn-refresh { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 0.5rem 0.8rem; border-radius: 8px; cursor: pointer; }
-    
+
     main { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
     .hero-card { background: rgba(30,41,59,0.6); border: 1px solid rgba(51,65,85,0.6); border-radius: 1rem; padding: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; }
     .progress-box { background: rgba(15,23,42,0.8); padding: 1rem; border-radius: 12px; border: 1px solid rgba(51,65,85,0.5); display: flex; align-items: center; gap: 1rem; min-width: 220px; }
-    
-    /* Lingkaran Persen Di-limit ukurannya */
+
     .circle-container { position: relative; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
     .circle-container svg { width: 64px; height: 64px; transform: rotate(-90deg); }
     .circle-bg { stroke: #334155; stroke-width: 3.5; fill: none; }
@@ -26,10 +25,11 @@
     .circle-text { position: absolute; font-size: 0.875rem; font-weight: bold; }
 
     .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
-    .card { background: rgba(30,41,59,0.4); border: 1px solid rgba(51,65,85,0.5); border-radius: 12px; padding: 1.25rem; }
+    .card { background: rgba(30,41,59,0.4); border: 1px solid rgba(51,65,85,0.5); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
+    .grid-container .card { margin-bottom: 0; }
     .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-    .card-cctv { color: #818cf8; } .card-net { color: #22d3ee; } .card-admin { color: #34d399; } .card-kasir { color: #fbbf24; } .card-speaker { color: #c084fc; }
-    
+    .card-cctv { color: #818cf8; } .card-net { color: #22d3ee; } .card-admin { color: #34d399; } .card-kasir { color: #fbbf24; } .card-speaker { color: #c084fc; } .card-mat { color: #38bdf8; }
+
     .metric-item { margin-bottom: 0.75rem; }
     .metric-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.25rem; }
     .progress-track { background: #334155; height: 8px; border-radius: 9999px; overflow: hidden; }
@@ -40,6 +40,18 @@
     .fill-admin { background-color: #10b981; }
     .fill-kasir { background-color: #f59e0b; }
     .fill-speaker { background-color: #a855f7; }
+
+    .summary-strip { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .summary-pill { background: rgba(15,23,42,0.75); border: 1px solid #334155; padding: 0.6rem 0.9rem; border-radius: 8px; font-size: 0.85rem; }
+
+    .dus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 0.6rem; margin-bottom: 1.25rem; }
+    .dus-card { background: rgba(15,23,42,0.65); border: 1px solid #334155; border-radius: 8px; padding: 0.65rem 0.75rem; font-size: 0.8rem; }
+    .dus-aktif { border-color: #22c55e; background: rgba(34,197,94,0.1); }
+    .dus-habis { border-color: #ef4444; background: rgba(239,68,68,0.12); }
+
+    .mat-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .mat-table th, .mat-table td { border-bottom: 1px solid #1e293b; padding: 0.6rem 0.75rem; text-align: left; }
+    .mat-table th { color: #94a3b8; font-weight: 600; background: rgba(15,23,42,0.5); }
 
     .log-box { background: rgba(30,41,59,0.4); border: 1px solid rgba(51,65,85,0.5); border-radius: 12px; padding: 1.5rem; }
     .log-item { background: rgba(15,23,42,0.6); border: 1px solid rgba(51,65,85,0.4); border-radius: 8px; padding: 0.75rem; margin-top: 0.75rem; font-size: 0.875rem; }
@@ -176,6 +188,29 @@
       </div>
     </div>
 
+    <!-- STOK & PEMAKAIAN MATERIAL -->
+    <div class="card">
+      <div class="card-title card-mat">📦 Stok & Pemakaian Material Proyek</div>
+      <div id="lan-summary" class="summary-strip"></div>
+      <div style="font-size:0.85rem; color:#cbd5e1; margin-bottom:0.5rem; font-weight:600;">Rincian Kabel LAN per Dus (Dus 01 – Dus 15)</div>
+      <div id="lan-dus-grid" class="dus-grid"></div>
+
+      <div style="font-size:0.85rem; color:#cbd5e1; margin-bottom:0.5rem; font-weight:600;">Material Pendukung</div>
+      <div style="overflow-x:auto;">
+        <table class="mat-table">
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th>Datang</th>
+              <th>Terpakai</th>
+              <th>Sisa</th>
+            </tr>
+          </thead>
+          <tbody id="material-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="log-box">
       <h3 style="font-size:1.1rem; font-weight:600; margin-bottom:0.5rem;">Log & Catatan Kendala Harian</h3>
       <div id="logContainer"><p style="font-size:0.875rem; color:#94a3b8;">Memuat log...</p></div>
@@ -183,7 +218,6 @@
   </main>
 
   <script>
-    // BARIS URL APPS SCRIPT ANDA
     const API_URL = "https://script.google.com/macros/s/AKfycbz03Upg25xhHSdy5gm4jKsJK8N4XI4mgq9JnVWoMO2AaG5X15IvSScfAvkFMa1T_Qsx/exec";
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -194,14 +228,19 @@
       const storeSelect = document.getElementById("storeSelect");
       const selectedStore = storeSelect.value;
       try {
-        const res = await fetch(`${API_URL}?action=getStatus${selectedStore ? '&store_id=' + selectedStore : ''}`);
+        const res = await fetch(`${API_URL}?action=getStatus${selectedStore ? '&store_id=' + encodeURIComponent(selectedStore) : ''}`);
         const json = await res.json();
         if (json.status === "success" && json.data.length > 0) {
           populateOptions(json.data);
-          const curr = selectedStore ? json.data.find(d => d.store_id === selectedStore) : json.data[0];
+          const activeStore = selectedStore || json.data[0].store_id;
+          const curr = json.data.find(d => d.store_id === activeStore) || json.data[0];
           updateUI(curr);
+          await loadMaterialDashboard(activeStore);
+        } else {
+          await loadMaterialDashboard(selectedStore);
         }
-        const logRes = await fetch(`${API_URL}?action=getLogs${selectedStore ? '&store_id=' + selectedStore : ''}`);
+
+        const logRes = await fetch(`${API_URL}?action=getLogs${selectedStore ? '&store_id=' + encodeURIComponent(selectedStore) : ''}`);
         const logJson = await logRes.json();
         if (logJson.status === "success") renderLogs(logJson.data);
       } catch (e) { console.error(e); }
@@ -210,12 +249,13 @@
     function populateOptions(data) {
       const select = document.getElementById("storeSelect");
       const currVal = select.value;
-      const stores = [...new Set(data.map(d => d.store_id))];
+      const stores = [...new Set(data.map(d => d.store_id).filter(Boolean))];
       select.innerHTML = `<option value="">-- Pilih Toko --</option>`;
       stores.forEach(s => {
         const opt = document.createElement("option");
-        opt.value = s; opt.textContent = s;
-        if (s === currVal) opt.selected = true;
+        opt.value = s;
+        opt.textContent = s;
+        if (s === currVal || (!currVal && stores.length === 1)) opt.selected = true;
         select.appendChild(opt);
       });
     }
@@ -224,7 +264,7 @@
       if (!d) return;
 
       document.getElementById("storeTitle").textContent = d.store_id || d.Store_Id || "Prama Baleendah";
-      
+
       const rawDate = d.last_update || d.Last_Update || "";
       const lastUp = rawDate ? rawDate.toString().replace('T', ' ').substring(0, 19) : '-';
       document.getElementById("lastUpdateText").textContent = `Last Update: ${lastUp}`;
@@ -233,31 +273,26 @@
       document.getElementById("totalProgressPercent").textContent = `${totalPct}%`;
       document.getElementById("progressCircle").setAttribute("stroke-dasharray", `${totalPct}, 100`);
 
-      // CCTV
       const cctvTarget = getVal(d, ["cctv_target", "CCTV_Target"]);
       setUnit("cctv_kabel", getVal(d, ["cctv_kabel_done", "cctv_kabel"]), cctvTarget);
       setUnit("cctv_fisik", getVal(d, ["cctv_fisik_done", "cctv_fisik"]), cctvTarget);
       setUnit("cctv_online", getVal(d, ["cctv_online_done", "cctv_online"]), cctvTarget);
 
-      // Jaringan LAN
       const netTarget = getVal(d, ["net_target_titik", "net_target"]);
       setUnit("net_kabel", getVal(d, ["net_kabel_done", "net_kabel"]), netTarget);
       setUnit("net_rack", getVal(d, ["net_rack_done", "net_rack_switch"]), netTarget);
       setUnit("net_test", getVal(d, ["net_test_done", "net_testing"]), netTarget);
 
-      // PC Admin
       const adminTarget = getVal(d, ["admin_target", "Admin_Target"]);
       setUnit("admin_kabel", getVal(d, ["admin_kabel_done", "admin_kabel"]), adminTarget);
       setUnit("admin_pc", getVal(d, ["admin_pc_done", "admin_pc_setup"]), adminTarget);
       setUnit("admin_sw", getVal(d, ["admin_sw_done", "admin_software"]), adminTarget);
 
-      // PC Kasir
       const kasirTarget = getVal(d, ["kasir_target", "Kasir_Target"]);
       setUnit("kasir_kabel", getVal(d, ["kasir_kabel_done", "kasir_kabel"]), kasirTarget);
       setUnit("kasir_pc", getVal(d, ["kasir_pc_done", "kasir_pc_setup"]), kasirTarget);
       setUnit("kasir_sw", getVal(d, ["kasir_sw_done", "kasir_software"]), kasirTarget);
 
-      // Speaker Rule
       const speakerTarget = getVal(d, ["speaker_target", "Speaker_Target"]);
       setUnit("speaker_kabel", getVal(d, ["speaker_kabel_done", "speaker_kabel"]), speakerTarget);
       setUnit("speaker_fisik", getVal(d, ["speaker_fisik_done", "speaker_fisik"]), speakerTarget);
@@ -277,141 +312,106 @@
       const d = parseInt(done) || 0;
       const t = parseInt(target) || 0;
       const pct = t > 0 ? Math.min(Math.round((d / t) * 100), 100) : 0;
-      
+
       const valEl = document.getElementById(`${id}_val`);
       const barEl = document.getElementById(`${id}_bar`);
-      
+
       if (valEl) valEl.textContent = `${d} / ${t} Unit`;
       if (barEl) barEl.style.width = `${pct}%`;
     }
-    <!-- SECTION STOK & PEMAKAIAN MATERIAL -->
-<section id="material-section" style="margin-top: 24px; padding: 16px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff;">
-  <h3 style="margin-top: 0;">Stok & Pemakaian Material Proyek</h3>
 
-  <!-- Ringkasan Kabel LAN -->
-  <div id="lan-summary" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;"></div>
+    async function loadMaterialDashboard(storeId = "") {
+      const queryStore = storeId ? "&store_id=" + encodeURIComponent(storeId) : "";
+      const summaryEl = document.getElementById("lan-summary");
+      const gridEl = document.getElementById("lan-dus-grid");
+      const tbody = document.getElementById("material-tbody");
 
-  <!-- Grid Rincian 15 Dus Kabel LAN -->
-  <h4 style="margin-bottom: 8px;">Rincian Kabel LAN per Dus (Dus 01 – Dus 15)</h4>
-  <div id="lan-dus-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 20px;"></div>
+      try {
+        const lanRes = await fetch(`${API_URL}?action=getLanDetail${queryStore}`);
+        const lanJson = await lanRes.json();
+        const lanRow = (lanJson.data && lanJson.data[0]) || null;
 
-  <!-- Tabel Material Umum -->
-  <h4 style="margin-bottom: 8px;">Material Pendukung (RJ45, Legrand, Kabel Speaker, Klem)</h4>
-  <div style="overflow-x: auto;">
-    <table id="material-umum-table" border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; text-align: left;">
-      <thead>
-        <tr style="background: #f1f5f9;">
-          <th>Material</th>
-          <th>Datang</th>
-          <th>Terpakai</th>
-          <th>Sisa</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-  </div>
-</section>
+        if (lanRow) {
+          summaryEl.innerHTML = `
+            <div class="summary-pill">Dus Aktif: <strong>${lanRow.total_dus_aktif || 0} / 15</strong></div>
+            <div class="summary-pill">Terpakai: <strong>${lanRow.total_terpakai_m || 0} m</strong></div>
+            <div class="summary-pill">Sisa: <strong>${lanRow.total_sisa_m || 0} m</strong></div>
+          `;
 
-<script>
-const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbz03Upg25xhHSdy5gm4jKsJK8N4XI4mgq9JnVWoMO2AaG5X15IvSScfAvkFMa1T_Qsx/exec";
+          let dusHtml = "";
+          for (let i = 1; i <= 15; i++) {
+            const code = i < 10 ? "0" + i : "" + i;
+            const aktif = Number(lanRow[`d${code}_ada`] || 0) === 1;
+            const terpakai = Number(lanRow[`d${code}_terpakai_m`] || 0);
+            const sisa = Number(lanRow[`d${code}_sisa_m`] || 0);
 
-async function loadMaterialDashboard(storeId = "") {
-  const queryStore = storeId ? "&store_id=" + encodeURIComponent(storeId) : "";
+            let statusLabel = "Belum Ada";
+            let cls = "dus-card";
+            if (aktif && sisa === 0 && terpakai > 0) {
+              statusLabel = "Habis";
+              cls += " dus-habis";
+            } else if (aktif) {
+              statusLabel = `Sisa ${sisa} m`;
+              cls += " dus-aktif";
+            }
 
-  // 1. Fetch data Kabel LAN 15 Dus
-  const lanRes = await fetch(`${GAS_EXEC_URL}?action=getLanDetail${queryStore}`);
-  const lanJson = await lanRes.json();
-  const lanRow = (lanJson.data && lanJson.data[0]) || null;
+            dusHtml += `
+              <div class="${cls}">
+                <div style="font-weight:bold;">Dus ${code}</div>
+                <div>${statusLabel}</div>
+                <div style="font-size:0.72rem; color:#94a3b8;">Pakai: ${terpakai} m</div>
+              </div>
+            `;
+          }
+          gridEl.innerHTML = dusHtml;
+        } else {
+          summaryEl.innerHTML = `<span style="font-size:0.85rem; color:#94a3b8;">Belum ada data Stok_LAN_Detail untuk toko ini.</span>`;
+          gridEl.innerHTML = "";
+        }
 
-  const summaryEl = document.getElementById("lan-summary");
-  const gridEl = document.getElementById("lan-dus-grid");
+        const umumRes = await fetch(`${API_URL}?action=getMaterialUmum${queryStore}`);
+        const umumJson = await umumRes.json();
+        const umumRow = (umumJson.data && umumJson.data[0]) || null;
 
-  if (lanRow) {
-    summaryEl.innerHTML = `
-      <div style="padding:10px 14px; background:#f8fafc; border-radius:8px;">
-        <strong>Dus Aktif:</strong> ${lanRow.total_dus_aktif || 0} / 15 Dus
-      </div>
-      <div style="padding:10px 14px; background:#f8fafc; border-radius:8px;">
-        <strong>Total Terpakai:</strong> ${lanRow.total_terpakai_m || 0} m
-      </div>
-      <div style="padding:10px 14px; background:#f8fafc; border-radius:8px;">
-        <strong>Total Sisa:</strong> ${lanRow.total_sisa_m || 0} m
-      </div>
-    `;
+        if (umumRow) {
+          const items = [
+            { label: "RJ45", datang: umumRow.rj45_datang, terpakai: umumRow.rj45_terpakai, sisa: umumRow.rj45_sisa },
+            { label: "Pipa Legrand", datang: umumRow.legrand_datang, terpakai: umumRow.legrand_terpakai, sisa: umumRow.legrand_sisa },
+            { label: "Kabel Speaker", datang: umumRow.kabel_speaker_datang, terpakai: umumRow.kabel_speaker_terpakai, sisa: umumRow.kabel_speaker_sisa },
+            { label: "Klem Kabel", datang: umumRow.klem_kabel_datang, terpakai: umumRow.klem_kabel_terpakai, sisa: umumRow.klem_kabel_sisa }
+          ];
 
-    let dusHtml = "";
-    for (let i = 1; i <= 15; i++) {
-      const code = i < 10 ? "0" + i : "" + i;
-      const aktif = Number(lanRow[`d${code}_ada`] || 0) === 1;
-      const terpakai = Number(lanRow[`d${code}_terpakai_m`] || 0);
-      const sisa = Number(lanRow[`d${code}_sisa_m`] || 0);
-
-      let statusLabel = "Belum Ada";
-      let bg = "#f1f5f9";
-      if (aktif && sisa === 0 && terpakai > 0) {
-        statusLabel = "Habis";
-        bg = "#fee2e2";
-      } else if (aktif) {
-        statusLabel = `Sisa ${sisa} m`;
-        bg = "#dcfce7";
+          tbody.innerHTML = items.map(it => `
+            <tr>
+              <td>${it.label}</td>
+              <td>${it.datang ?? 0}</td>
+              <td>${it.terpakai ?? 0}</td>
+              <td><strong>${it.sisa ?? 0}</strong></td>
+            </tr>
+          `).join("");
+        } else {
+          tbody.innerHTML = `<tr><td colspan="4" style="color:#94a3b8;">Belum ada data Stok_Material_Umum untuk toko ini.</td></tr>`;
+        }
+      } catch (err) {
+        console.error("Error loadMaterialDashboard:", err);
       }
-
-      dusHtml += `
-        <div style="padding:10px; border-radius:8px; background:${bg}; border:1px solid #cbd5e1;">
-          <div style="font-weight:bold;">Dus ${code}</div>
-          <div style="font-size:13px;">${statusLabel}</div>
-          <div style="font-size:11px; color:#475569;">Terpakai: ${terpakai} m</div>
-        </div>
-      `;
     }
-    gridEl.innerHTML = dusHtml;
-  } else {
-    summaryEl.innerHTML = "<em>Belum ada data Stok_LAN_Detail untuk toko ini.</em>";
-    gridEl.innerHTML = "";
-  }
 
-  // 2. Fetch data Material Umum
-  const umumRes = await fetch(`${GAS_EXEC_URL}?action=getMaterialUmum${queryStore}`);
-  const umumJson = await umumRes.json();
-  const umumRow = (umumJson.data && umumJson.data[0]) || null;
-  const tbody = document.querySelector("#material-umum-table tbody");
-
-  if (umumRow) {
-    const items = [
-      { label: "RJ45", datang: umumRow.rj45_datang, terpakai: umumRow.rj45_terpakai, sisa: umumRow.rj45_sisa },
-      { label: "Pipa Legrand", datang: umumRow.legrand_datang, terpakai: umumRow.legrand_terpakai, sisa: umumRow.legrand_sisa },
-      { label: "Kabel Speaker", datang: umumRow.kabel_speaker_datang, terpakai: umumRow.kabel_speaker_terpakai, sisa: umumRow.kabel_speaker_sisa },
-      { label: "Klem Kabel", datang: umumRow.klem_kabel_datang, terpakai: umumRow.klem_kabel_terpakai, sisa: umumRow.klem_kabel_sisa }
-    ];
-
-    tbody.innerHTML = items.map(it => `
-      <tr>
-        <td>${it.label}</td>
-        <td>${it.datang ?? 0}</td>
-        <td>${it.terpakai ?? 0}</td>
-        <td><strong>${it.sisa ?? 0}</strong></td>
-      </tr>
-    `).join("");
-  } else {
-    tbody.innerHTML = `<tr><td colspan="4">Belum ada data Stok_Material_Umum untuk toko ini.</td></tr>`;
-  }
-}
-
-// Panggil saat halaman dimuat (atau panggil loadMaterialDashboard(namaToko) saat dropdown toko berubah)
-loadMaterialDashboard("Prama Baleendah");
-</script>
     function renderLogs(logs) {
       const container = document.getElementById("logContainer");
       container.innerHTML = "";
-      if (!logs || logs.length === 0) { container.innerHTML = `<p style="font-size:0.875rem; color:#94a3b8;">Belum ada log.</p>`; return; }
-      logs.reverse().forEach(l => {
+      if (!logs || logs.length === 0) {
+        container.innerHTML = `<p style="font-size:0.875rem; color:#94a3b8;">Belum ada log.</p>`;
+        return;
+      }
+      [...logs].reverse().forEach(l => {
         const div = document.createElement("div");
         div.className = "log-item";
         div.innerHTML = `
           <div class="log-header">
-            <span>${l.store_id}</span><span>${l.date}</span>
+            <span>${l.store_id || "-"}</span><span>${l.date || ""}</span>
           </div>
-          <p style="color:#cbd5e1;">${l.ai_summary}</p>
+          <p style="color:#cbd5e1;">${l.ai_summary || "-"}</p>
           ${l.blockers_issues ? `<div class="log-alert">⚠️ ${l.blockers_issues}</div>` : ''}
         `;
         container.appendChild(div);
