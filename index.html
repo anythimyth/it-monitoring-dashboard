@@ -284,7 +284,122 @@
       if (valEl) valEl.textContent = `${d} / ${t} Unit`;
       if (barEl) barEl.style.width = `${pct}%`;
     }
+    <!-- SECTION STOK & PEMAKAIAN MATERIAL -->
+<section id="material-section" style="margin-top: 24px; padding: 16px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff;">
+  <h3 style="margin-top: 0;">Stok & Pemakaian Material Proyek</h3>
 
+  <!-- Ringkasan Kabel LAN -->
+  <div id="lan-summary" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;"></div>
+
+  <!-- Grid Rincian 15 Dus Kabel LAN -->
+  <h4 style="margin-bottom: 8px;">Rincian Kabel LAN per Dus (Dus 01 – Dus 15)</h4>
+  <div id="lan-dus-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 20px;"></div>
+
+  <!-- Tabel Material Umum -->
+  <h4 style="margin-bottom: 8px;">Material Pendukung (RJ45, Legrand, Kabel Speaker, Klem)</h4>
+  <div style="overflow-x: auto;">
+    <table id="material-umum-table" border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead>
+        <tr style="background: #f1f5f9;">
+          <th>Material</th>
+          <th>Datang</th>
+          <th>Terpakai</th>
+          <th>Sisa</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbz03Upg25xhHSdy5gm4jKsJK8N4XI4mgq9JnVWoMO2AaG5X15IvSScfAvkFMa1T_Qsx/exec";
+
+async function loadMaterialDashboard(storeId = "") {
+  const queryStore = storeId ? "&store_id=" + encodeURIComponent(storeId) : "";
+
+  // 1. Fetch data Kabel LAN 15 Dus
+  const lanRes = await fetch(`${GAS_EXEC_URL}?action=getLanDetail${queryStore}`);
+  const lanJson = await lanRes.json();
+  const lanRow = (lanJson.data && lanJson.data[0]) || null;
+
+  const summaryEl = document.getElementById("lan-summary");
+  const gridEl = document.getElementById("lan-dus-grid");
+
+  if (lanRow) {
+    summaryEl.innerHTML = `
+      <div style="padding:10px 14px; background:#f8fafc; border-radius:8px;">
+        <strong>Dus Aktif:</strong> ${lanRow.total_dus_aktif || 0} / 15 Dus
+      </div>
+      <div style="padding:10px 14px; background:#f8fafc; border-radius:8px;">
+        <strong>Total Terpakai:</strong> ${lanRow.total_terpakai_m || 0} m
+      </div>
+      <div style="padding:10px 14px; background:#f8fafc; border-radius:8px;">
+        <strong>Total Sisa:</strong> ${lanRow.total_sisa_m || 0} m
+      </div>
+    `;
+
+    let dusHtml = "";
+    for (let i = 1; i <= 15; i++) {
+      const code = i < 10 ? "0" + i : "" + i;
+      const aktif = Number(lanRow[`d${code}_ada`] || 0) === 1;
+      const terpakai = Number(lanRow[`d${code}_terpakai_m`] || 0);
+      const sisa = Number(lanRow[`d${code}_sisa_m`] || 0);
+
+      let statusLabel = "Belum Ada";
+      let bg = "#f1f5f9";
+      if (aktif && sisa === 0 && terpakai > 0) {
+        statusLabel = "Habis";
+        bg = "#fee2e2";
+      } else if (aktif) {
+        statusLabel = `Sisa ${sisa} m`;
+        bg = "#dcfce7";
+      }
+
+      dusHtml += `
+        <div style="padding:10px; border-radius:8px; background:${bg}; border:1px solid #cbd5e1;">
+          <div style="font-weight:bold;">Dus ${code}</div>
+          <div style="font-size:13px;">${statusLabel}</div>
+          <div style="font-size:11px; color:#475569;">Terpakai: ${terpakai} m</div>
+        </div>
+      `;
+    }
+    gridEl.innerHTML = dusHtml;
+  } else {
+    summaryEl.innerHTML = "<em>Belum ada data Stok_LAN_Detail untuk toko ini.</em>";
+    gridEl.innerHTML = "";
+  }
+
+  // 2. Fetch data Material Umum
+  const umumRes = await fetch(`${GAS_EXEC_URL}?action=getMaterialUmum${queryStore}`);
+  const umumJson = await umumRes.json();
+  const umumRow = (umumJson.data && umumJson.data[0]) || null;
+  const tbody = document.querySelector("#material-umum-table tbody");
+
+  if (umumRow) {
+    const items = [
+      { label: "RJ45", datang: umumRow.rj45_datang, terpakai: umumRow.rj45_terpakai, sisa: umumRow.rj45_sisa },
+      { label: "Pipa Legrand", datang: umumRow.legrand_datang, terpakai: umumRow.legrand_terpakai, sisa: umumRow.legrand_sisa },
+      { label: "Kabel Speaker", datang: umumRow.kabel_speaker_datang, terpakai: umumRow.kabel_speaker_terpakai, sisa: umumRow.kabel_speaker_sisa },
+      { label: "Klem Kabel", datang: umumRow.klem_kabel_datang, terpakai: umumRow.klem_kabel_terpakai, sisa: umumRow.klem_kabel_sisa }
+    ];
+
+    tbody.innerHTML = items.map(it => `
+      <tr>
+        <td>${it.label}</td>
+        <td>${it.datang ?? 0}</td>
+        <td>${it.terpakai ?? 0}</td>
+        <td><strong>${it.sisa ?? 0}</strong></td>
+      </tr>
+    `).join("");
+  } else {
+    tbody.innerHTML = `<tr><td colspan="4">Belum ada data Stok_Material_Umum untuk toko ini.</td></tr>`;
+  }
+}
+
+// Panggil saat halaman dimuat (atau panggil loadMaterialDashboard(namaToko) saat dropdown toko berubah)
+loadMaterialDashboard("Prama Baleendah");
+</script>
     function renderLogs(logs) {
       const container = document.getElementById("logContainer");
       container.innerHTML = "";
