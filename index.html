@@ -378,8 +378,24 @@
             { label: "RJ45", datang: umumRow.rj45_datang, terpakai: umumRow.rj45_terpakai, sisa: umumRow.rj45_sisa },
             { label: "Pipa Legrand", datang: umumRow.legrand_datang, terpakai: umumRow.legrand_terpakai, sisa: umumRow.legrand_sisa },
             { label: "Kabel Speaker", datang: umumRow.kabel_speaker_datang, terpakai: umumRow.kabel_speaker_terpakai, sisa: umumRow.kabel_speaker_sisa },
-            { label: "Klem Kabel", datang: umumRow.klem_kabel_datang, terpakai: umumRow.klem_kabel_terpakai, sisa: umumRow.klem_kabel_sisa }
+            { label: "Klem Kabel", datang: umumRow.klem_kabel_datang, terpakai: umumRow.klem_kabel_terpakai, sisa: umumRow.klem_kabel_sisa },
+            { label: "Klem Pipa", datang: umumRow.klem_pipa_datang, terpakai: umumRow.klem_pipa_terpakai, sisa: umumRow.klem_pipa_sisa },
+            { label: "Socket Pipa", datang: umumRow.socket_pipa_datang, terpakai: umumRow.socket_pipa_terpakai, sisa: umumRow.socket_pipa_sisa },
+            { label: "Ducting 100x100", datang: umumRow.ducting_100x100_datang, terpakai: umumRow.ducting_100x100_terpakai, sisa: umumRow.ducting_100x100_sisa },
+            { label: "Ducting TC4", datang: umumRow.ducting_tc4_datang, terpakai: umumRow.ducting_tc4_terpakai, sisa: umumRow.ducting_tc4_sisa },
+            { label: "Ducting TC6", datang: umumRow.ducting_tc6_datang, terpakai: umumRow.ducting_tc6_terpakai, sisa: umumRow.ducting_tc6_sisa },
+            { label: "Ducting 75x75", datang: umumRow.ducting_75x75_datang, terpakai: umumRow.ducting_75x75_terpakai, sisa: umumRow.ducting_75x75_sisa }
           ];
+
+          tbody.innerHTML = items.map(it => `
+            <tr>
+              <td>${it.label}</td>
+              <td>${it.datang ?? 0}</td>
+              <td>${it.terpakai ?? 0}</td>
+              <td><strong>${it.sisa ?? 0}</strong></td>
+            </tr>
+          `).join("");
+        }
 
           tbody.innerHTML = items.map(it => `
             <tr>
