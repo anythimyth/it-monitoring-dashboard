@@ -395,16 +395,6 @@
               <td><strong>${it.sisa ?? 0}</strong></td>
             </tr>
           `).join("");
-        }
-
-          tbody.innerHTML = items.map(it => `
-            <tr>
-              <td>${it.label}</td>
-              <td>${it.datang ?? 0}</td>
-              <td>${it.terpakai ?? 0}</td>
-              <td><strong>${it.sisa ?? 0}</strong></td>
-            </tr>
-          `).join("");
         } else {
           tbody.innerHTML = `<tr><td colspan="4" style="color:#94a3b8;">Belum ada data Stok_Material_Umum untuk toko ini.</td></tr>`;
         }
