@@ -28,7 +28,7 @@
     .card { background: rgba(30,41,59,0.4); border: 1px solid rgba(51,65,85,0.5); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
     .grid-container .card { margin-bottom: 0; }
     .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-    .card-cctv { color: #818cf8; } .card-net { color: #22d3ee; } .card-admin { color: #34d399; } .card-kasir { color: #fbbf24; } .card-speaker { color: #c084fc; } .card-mat { color: #38bdf8; }
+    .card-cctv { color: #818cf8; } .card-net { color: #22d3ee; } .card-admin { color: #34d399; } .card-kasir { color: #fbbf24; } .card-speaker { color: #c084fc; } .card-mat { color: #38bdf8; } .card-eval { color: #f472b6; }
 
     .metric-item { margin-bottom: 0.75rem; }
     .metric-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.25rem; }
@@ -211,6 +211,12 @@
       </div>
     </div>
 
+    <!-- EVALUASI GRAND OPENING -->
+    <div class="card">
+      <div class="card-title card-eval">📝 Rekap Evaluasi Grand Opening</div>
+      <div id="evalContainer"><p style="font-size:0.875rem; color:#94a3b8;">Memuat evaluasi...</p></div>
+    </div>
+
     <div class="log-box">
       <h3 style="font-size:1.1rem; font-weight:600; margin-bottom:0.5rem;">Log & Catatan Kendala Harian</h3>
       <div id="logContainer"><p style="font-size:0.875rem; color:#94a3b8;">Memuat log...</p></div>
@@ -218,7 +224,7 @@
   </main>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbz03Upg25xhHSdy5gm4jKsJK8N4XI4mgq9JnVWoMO2AaG5X15IvSScfAvkFMa1T_Qsx/exec";
+    const API_URL = "[https://script.google.com/macros/s/AKfycbz03Upg25xhHSdy5gm4jKsJK8N4XI4mgq9JnVWoMO2AaG5X15IvSScfAvkFMa1T_Qsx/exec](https://script.google.com/macros/s/AKfycbz03Upg25xhHSdy5gm4jKsJK8N4XI4mgq9JnVWoMO2AaG5X15IvSScfAvkFMa1T_Qsx/exec)";
 
     document.addEventListener("DOMContentLoaded", () => {
       fetchDashboardData();
@@ -230,19 +236,24 @@
       try {
         const res = await fetch(`${API_URL}?action=getStatus${selectedStore ? '&store_id=' + encodeURIComponent(selectedStore) : ''}`);
         const json = await res.json();
+        let activeStore = selectedStore;
+
         if (json.status === "success" && json.data.length > 0) {
           populateOptions(json.data);
-          const activeStore = selectedStore || json.data[0].store_id;
+          activeStore = selectedStore || json.data[0].store_id;
           const curr = json.data.find(d => d.store_id === activeStore) || json.data[0];
           updateUI(curr);
-          await loadMaterialDashboard(activeStore);
-        } else {
-          await loadMaterialDashboard(selectedStore);
         }
 
-        const logRes = await fetch(`${API_URL}?action=getLogs${selectedStore ? '&store_id=' + encodeURIComponent(selectedStore) : ''}`);
+        await loadMaterialDashboard(activeStore);
+
+        const logRes = await fetch(`${API_URL}?action=getLogs${activeStore ? '&store_id=' + encodeURIComponent(activeStore) : ''}`);
         const logJson = await logRes.json();
         if (logJson.status === "success") renderLogs(logJson.data);
+
+        const evalRes = await fetch(`${API_URL}?action=getEvaluasi${activeStore ? '&store_id=' + encodeURIComponent(activeStore) : ''}`);
+        const evalJson = await evalRes.json();
+        if (evalJson.status === "success") renderEvaluasi(evalJson.data);
       } catch (e) { console.error(e); }
     }
 
@@ -401,6 +412,28 @@
       } catch (err) {
         console.error("Error loadMaterialDashboard:", err);
       }
+    }
+
+    function renderEvaluasi(list) {
+      const container = document.getElementById("evalContainer");
+      if (!container) return;
+      container.innerHTML = "";
+      if (!list || list.length === 0) {
+        container.innerHTML = `<p style="font-size:0.875rem; color:#94a3b8;">Belum ada catatan evaluasi GO untuk toko ini.</p>`;
+        return;
+      }
+      [...list].reverse().forEach(ev => {
+        const div = document.createElement("div");
+        div.className = "log-item";
+        div.innerHTML = `
+          <div class="log-header">
+            <span>${ev.store_id || "-"}</span><span>${ev.tanggal || ""}</span>
+          </div>
+          <div style="margin-bottom:0.4rem;"><strong style="color:#f87171;">Kekurangan:</strong> <span style="color:#cbd5e1;">${ev.kekurangan || "-"}</span></div>
+          <div><strong style="color:#34d399;">Masukan:</strong> <span style="color:#cbd5e1;">${ev.masukan || "-"}</span></div>
+        `;
+        container.appendChild(div);
+      });
     }
 
     function renderLogs(logs) {
